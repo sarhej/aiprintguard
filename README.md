@@ -11,7 +11,7 @@ AIPrintGuard scans installed apps for hidden device-inspection payloads, leftove
 - macOS 14 or later
 - Xcode 15+ / Swift 6 (to build from source)
 
-## Install from git
+## Install from git (build on your Mac)
 
 ```bash
 git clone https://github.com/sarhej/aiprintguard.git
@@ -21,7 +21,7 @@ swift test
 open dist/AIPrintGuard.app
 ```
 
-The menu bar app scans `/Applications` and `~/Applications`. Scan results are stored locally only.
+Requires **Xcode 15+ / Swift 6**. The menu bar app scans `/Applications` and `~/Applications`. Scan results are stored locally only.
 
 ## CLI
 
@@ -36,18 +36,18 @@ JSON output:
 .build/release/aiprintguard-cli scan --json
 ```
 
-## Homebrew
-
-Recipes live in the separate tap **[sarhej/homebrew-tap](https://github.com/sarhej/homebrew-tap)** (not in this repo’s default install path).
+## Homebrew (Apple silicon, prebuilt)
 
 ```bash
 brew tap sarhej/tap
 brew install aiprintguard
 ```
 
-That builds the menu bar app and CLI on your Mac (requires Xcode). Source template: `packaging/homebrew/aiprintguard.rb`.
+The formula lives in **[sarhej/homebrew-tap](https://github.com/sarhej/homebrew-tap)**. It installs a **prebuilt tarball** from [GitHub Releases](https://github.com/sarhej/aiprintguard/releases) (no Xcode, no compile during `brew install`). Commands: `aiprintguard`, `aiprintguard-cli`.
 
-For a one-click `.app` install, add a **cask** that points at a signed GitHub Release build.
+**Intel Macs:** use the git install path until an x64 release artifact exists.
+
+Maintainers: [docs/release-and-homebrew.md](docs/release-and-homebrew.md).
 
 ## Disclaimer
 

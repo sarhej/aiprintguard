@@ -1,34 +1,32 @@
 # typed: false
 # frozen_string_literal: true
 
-# Tap: brew tap sarhej/tap && brew install aiprintguard
+# Mirror of sarhej/homebrew-tap — edit the tap repo when releasing.
+# brew tap sarhej/tap && brew install aiprintguard
 class Aiprintguard < Formula
   desc "Local macOS guard against AI app device fingerprinting"
   homepage "https://github.com/sarhej/aiprintguard"
-  url "https://github.com/sarhej/aiprintguard/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "001f36d1a5f59310a8704d199a5b513a543b6dc8f8b0fe71e7d9035f6531ed08"
   license "MIT"
-  head "https://github.com/sarhej/aiprintguard.git", branch: "main"
+  version "1.0.1"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/sarhej/aiprintguard/releases/download/v1.0.1/aiprintguard-macos-arm64.tar.gz"
+      sha256 "7dce55db640733e2ba5308749dcf1712717110323eed5e7235f23ebd9d2e53d1"
+    end
+    on_intel do
+      odie "AIPrintGuard Homebrew bottles are arm64-only for now. Build from git: see README."
+    end
+  end
 
   depends_on :macos
-  depends_on xcode: ["15.0", :build]
 
   def install
-    with_env(
-      "HOME" => buildpath.to_s,
-      "XDG_CACHE_HOME" => (buildpath/"cache").to_s,
-      "CLANG_MODULE_CACHE_PATH" => (buildpath/"clang-module-cache").to_s,
-      "SWIFT_PACKAGE_CACHE_PATH" => (buildpath/".swiftpm-cache").to_s
-    ) do
-      system "./Scripts/build-app.sh"
-    end
-
-    libexec.install "dist/aiprintguard-cli"
-    libexec.install "dist/AIPrintGuard_AIPrintGuardEngine.bundle"
+    libexec.install "aiprintguard-cli"
+    libexec.install "AIPrintGuard_AIPrintGuardEngine.bundle"
     chmod 0755, libexec/"aiprintguard-cli"
-
     bin.install_symlink libexec/"aiprintguard-cli" => "aiprintguard-cli"
-    prefix.install "dist/AIPrintGuard.app"
+    prefix.install "AIPrintGuard.app"
     bin.install_symlink prefix/"AIPrintGuard.app/Contents/MacOS/AIPrintGuard" => "aiprintguard"
   end
 
