@@ -38,12 +38,14 @@ JSON output:
 
 ## Homebrew
 
-Build-from-source formula template lives in `packaging/homebrew/`. After you publish a tap:
+Recipes live in the separate tap **[sarhej/homebrew-tap](https://github.com/sarhej/homebrew-tap)** (not in this repo’s default install path).
 
 ```bash
 brew tap sarhej/tap
 brew install aiprintguard
 ```
+
+That builds the menu bar app and CLI on your Mac (requires Xcode). Source template: `packaging/homebrew/aiprintguard.rb`.
 
 For a one-click `.app` install, add a **cask** that points at a signed GitHub Release build.
 
