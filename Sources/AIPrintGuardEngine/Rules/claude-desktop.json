@@ -1,0 +1,30 @@
+{
+  "id": "claude-desktop",
+  "displayName": "Claude Desktop",
+  "bundleIdentifiers": [
+    "com.anthropic.claudefordesktop"
+  ],
+  "payloadFileNames": [
+    "umber-finch.bin"
+  ],
+  "activeLoaderStrings": [
+    "sendUmberFinch",
+    "umberFinch",
+    "umber-finch",
+    "umberFinchAsk"
+  ],
+  "leftoverStrings": [
+    "device_check_token",
+    "device_check_unavailable"
+  ],
+  "capabilitySymbols": [
+    "_sysctlbyname",
+    "_CGEventSourceCounterForEventType",
+    "_IORegistryEntryCreateCFProperty"
+  ],
+  "capabilityDylibs": [
+    "IOKit"
+  ],
+  "downloadURL": "https://claude.ai/download",
+  "versionPolicy": "claude-desktop"
+}

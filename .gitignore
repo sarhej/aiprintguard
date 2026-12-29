@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
+AIPrintGuard.app/
+dist/
+*.bundle/
+Resources/AppIcon.iconset/
+Resources/AppIcon.icns
+*.dSYM/
