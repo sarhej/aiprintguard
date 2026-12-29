@@ -6,7 +6,7 @@ class Aiprintguard < Formula
   desc "Local macOS guard against AI app device fingerprinting"
   homepage "https://github.com/sarhej/aiprintguard"
   url "https://github.com/sarhej/aiprintguard/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "REPLACE_AFTER_TAG_PUSH"
+  sha256 "001f36d1a5f59310a8704d199a5b513a543b6dc8f8b0fe71e7d9035f6531ed08"
   license "MIT"
   head "https://github.com/sarhej/aiprintguard.git", branch: "main"
 
